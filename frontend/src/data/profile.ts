@@ -1,6 +1,7 @@
 // Public details shown on the site.
 export const profile = {
   name: 'Aiswarya P M',
+  nameEffect: 'one' as 'one' | 'each', // one green pixel runs through the whole name, or one in each letter
   jobTitle: 'Module Lead',
   tagline: 'I build backend systems, find out how they break, and get them safely to production.',
   headline: 'Module Lead and Backend Engineer | Kubernetes, Performance Testing, FMEA, CI/CD | Building AI Agents in Personal Time',

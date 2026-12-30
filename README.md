@@ -37,14 +37,23 @@ Tools are in `frontend/content/tools.json` and posts in `frontend/content/posts/
 | `experience.ts` | Jobs. `start` and `end` place each bar on the career trace |
 | `channels.ts` | YouTube, Instagram and other profiles, and videos to hide |
 | `skills.ts` | Skill groups |
+| `puzzle.ts` | The "Fix the pod" puzzle: the facts, the choices and what each one does |
 
 **Projects:** the smaller cards are your own repositories that you have starred on GitHub. Star or unstar them to choose. A description on GitHub replaces the text in `projects.ts`.
+
+## The name, the terminal and the puzzle
+
+- **Name:** a green pixel runs through the dots. In `profile.ts`, set `nameEffect` to `'one'` for one pixel through the whole name, or `'each'` for one in every letter.
+- **Terminal:** commands are in `frontend/src/components/Terminal.tsx`. Their answers come from the same files as the rest of the site. To add one, add an entry to `commands`.
+- **Puzzle:** change the text in `puzzle.ts` to set a new one.
+
+Visitors who ask their device for less motion see the name without the running pixel.
 
 ## New videos and articles
 
 The published site rebuilds itself every 3 hours (see Deploy), so new YouTube videos, Medium articles and starred projects appear without you doing anything.
 
-- YouTube's public feed holds the latest 15 videos. Older ones stay on the site, because each build carries over what is already live. `hiddenVideos` in `channels.ts` removes one.
+- The public feeds hold only the newest items: 15 videos on YouTube, 10 articles on Medium. Older ones stay on the site, because each build carries over what is already live. `hiddenVideos` in `channels.ts` removes a video.
 - If a service can't be reached, the site keeps what it had.
 - To publish at once, open the Actions tab on GitHub, choose "Publish the site", then "Run workflow".
 
@@ -122,17 +131,16 @@ The live site is only the finished pages in `frontend/dist`, on Firebase Hosting
 1. **Buy the domain** and set it in `frontend/src/data/site.ts`. Do this first: the build also reads the last published copy from that address.
 2. **Create a Firebase project** at https://console.firebase.google.com on the Spark plan. Google Analytics is not needed.
 3. **Create a GitHub repository** and push this folder to its `main` branch. The first publish fails, because GitHub has no key yet.
-4. **Connect the two.** In this folder run:
+4. **Name the project** in `.firebaserc`. It is set to `portfolio-f9a2d`. Without this file the job stops with "No currently active project".
+5. **Give GitHub a key** for that project:
+   1. In the Google Cloud console open [Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts), choose the project and create one, for example `github-deploy`.
+   2. Give it these roles: Firebase Hosting Admin, Firebase Authentication Admin, Service Usage Consumer, API Keys Viewer and Cloud Run Viewer.
+   3. Open its Keys tab, add a JSON key and save the file outside this folder.
+   4. On GitHub open Settings, then "Secrets and variables", then Actions. Add a secret named `FIREBASE_SERVICE_ACCOUNT` and paste the whole file in.
+   5. Delete the downloaded file. Anyone who has it can publish to your site.
 
-   ```bash
-   npx firebase-tools login
-   npx firebase-tools use --add
-   npx firebase-tools init hosting:github
-   ```
-
-   Choose your project and repository. Answer **No** to running a build script and to setting up automatic deployment or overwriting `firebase-hosting-merge.yml`, because that file is already here.
-5. The command prints a secret name such as `FIREBASE_SERVICE_ACCOUNT_MY_PROJECT`. Put that name in `firebase-hosting-merge.yml`, in place of `FIREBASE_SERVICE_ACCOUNT`. Delete `firebase-hosting-pull-request.yml`, which the command adds and this site does not use.
-6. **Commit and push**, including `.firebaserc`. The site opens at `https://your-project.web.app`.
+   `npx firebase-tools init hosting:github` is meant to do step 5 for you, but it can stop with "Unknown service account". If it works, put the secret name it prints in `firebase-hosting-merge.yml`, and keep that file when it asks to overwrite it.
+6. **Commit and push.** The site opens at https://portfolio-f9a2d.web.app.
 7. **Connect the domain:** in the Firebase console open Hosting, choose "Add custom domain", and add the DNS records it shows at your registrar. At Cloudflare, set those records to "DNS only". The HTTPS certificate is free and automatic.
 8. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 

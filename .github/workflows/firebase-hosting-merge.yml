@@ -33,6 +33,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          # Change this name to the one `firebase init hosting:github` prints.
+          # The project comes from .firebaserc, the key from this repository secret.
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live

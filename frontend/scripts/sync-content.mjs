@@ -53,6 +53,10 @@ export function pickProjects(repos, username) {
       ({ id, name, full_name, description, html_url, homepage, language, topics }))
 }
 
+/** Feeds hold only the newest items (Medium 10, YouTube 15), so older ones are carried over. */
+const keepOlder = (latest, saved, key) =>
+  latest.length ? [...latest, ...saved.filter((old) => !latest.some((item) => item[key] === old[key]))] : latest
+
 async function get(url) {
   const headers = { 'User-Agent': 'portfolio-build' }
   // GitHub limits builds that share an address unless they sign in. The publishing job passes its own token.
@@ -93,12 +97,10 @@ async function main() {
   }
   await update('projects', async () =>
     pickProjects(await (await get(`https://api.github.com/users/${github}/starred?per_page=100`)).json(), github))
-  await update('articles', async () => parseFeed(await (await get(`https://medium.com/feed/${medium}`)).text()))
-  // YouTube's feed holds the latest 15, so older videos are carried over from the saved copy.
-  if (youtubeChannelId) await update('videos', async () => {
-    const latest = parseVideos(await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${youtubeChannelId}`)).text())
-    return latest.length ? [...latest, ...saved.videos.filter((old) => !latest.some((video) => video.id === old.id))] : latest
-  })
+  await update('articles', async () =>
+    keepOlder(parseFeed(await (await get(`https://medium.com/feed/${medium}`)).text()), saved.articles, 'url'))
+  if (youtubeChannelId) await update('videos', async () =>
+    keepOlder(parseVideos(await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${youtubeChannelId}`)).text()), saved.videos, 'id'))
   await writeFile(FILE, `${JSON.stringify(saved, null, 2)}\n`)
 }
 

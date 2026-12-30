@@ -7,6 +7,7 @@ import { Delivery } from '../sections/Delivery'
 import { Experience } from '../sections/Experience'
 import { Hero } from '../sections/Hero'
 import { Posts } from '../sections/Posts'
+import { Puzzle } from '../sections/Puzzle'
 import { Skills } from '../sections/Skills'
 import { Tools } from '../sections/Tools'
 
@@ -14,6 +15,7 @@ export function Home() {
   return (
     <Layout>
       <Hero />
+      <Puzzle />
       <Delivery />
       <AiProjects />
       <Experience />

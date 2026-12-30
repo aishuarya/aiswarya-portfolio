@@ -1,12 +1,13 @@
-import { AgentRun } from '../components/AgentRun'
+import { PixelName } from '../components/PixelName'
 import { ProfileLinks } from '../components/ProfileLinks'
+import { Terminal } from '../components/Terminal'
 import { profile } from '../data/profile'
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="wrap">
-        <h1>{profile.name}</h1>
+        <PixelName />
         <div>
           <p className="tagline">{profile.tagline}</p>
           <p>{profile.summary}</p>
@@ -16,7 +17,7 @@ export function Hero() {
           </div>
           <ProfileLinks only={['GitHub', 'LinkedIn', 'YouTube', 'Instagram', 'Résumé']} />
         </div>
-        <AgentRun />
+        <Terminal />
       </div>
     </section>
   )

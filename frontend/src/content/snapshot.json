@@ -155,6 +155,17 @@
         "monaco-editor"
       ],
       "publishedAt": "2026-06-23T15:31:00.000Z"
+    },
+    {
+      "title": "How Enterprises Actually Secure AI Agents",
+      "url": "https://medium.com/@itsaiswaryamurali/how-enterprises-actually-secure-ai-agents-a86863ef744a",
+      "description": "When we imagine AI agents inside enterprises, we often picture a super-intelligent assistant with access to every system. In reality, that would be a security nightmare. Most large organizations are…",
+      "tags": [
+        "agentic-ai",
+        "ai",
+        "ai-agent"
+      ],
+      "publishedAt": "2026-06-15T16:45:29.000Z"
     }
   ],
   "videos": [
