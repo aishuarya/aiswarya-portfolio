@@ -1,0 +1,15 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: portfolio-api
+portfolio:
+  github:
+    username: ${GITHUB_USERNAME:}
+    token: ${GITHUB_TOKEN:}
+  medium:
+    username: ${MEDIUM_USERNAME:}
+  youtube:
+    channel-id: ${YOUTUBE_CHANNEL_ID:UCfVakSUyRlobgeR1nKue21g}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

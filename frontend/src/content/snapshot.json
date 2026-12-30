@@ -1,0 +1,176 @@
+{
+  "projects": [
+    {
+      "id": 1505321071,
+      "name": "kitchenmate",
+      "full_name": "aishuarya/kitchenmate",
+      "description": null,
+      "html_url": "https://github.com/aishuarya/kitchenmate",
+      "homepage": null,
+      "language": "Java",
+      "topics": []
+    },
+    {
+      "id": 1241219346,
+      "name": "AIChatBot",
+      "full_name": "aishuarya/AIChatBot",
+      "description": null,
+      "html_url": "https://github.com/aishuarya/AIChatBot",
+      "homepage": null,
+      "language": "Java",
+      "topics": []
+    },
+    {
+      "id": 1251032103,
+      "name": "YouTubeTranscriptApi",
+      "full_name": "aishuarya/YouTubeTranscriptApi",
+      "description": null,
+      "html_url": "https://github.com/aishuarya/YouTubeTranscriptApi",
+      "homepage": null,
+      "language": "Python",
+      "topics": []
+    },
+    {
+      "id": 1251037956,
+      "name": "YoutubeAISummarizer",
+      "full_name": "aishuarya/YoutubeAISummarizer",
+      "description": null,
+      "html_url": "https://github.com/aishuarya/YoutubeAISummarizer",
+      "homepage": null,
+      "language": "Java",
+      "topics": []
+    }
+  ],
+  "articles": [
+    {
+      "title": "Prompt Caching",
+      "url": "https://medium.com/@itsaiswaryamurali/prompt-caching-a4b59056043b",
+      "description": "Imagine you’re building an AI-powered customer support application.Every time a customer asks a question, your application sends a prompt to an LLM (Large Language Model). The prompt contains. For…",
+      "tags": [],
+      "publishedAt": "2026-12-29T14:39:29.000Z"
+    },
+    {
+      "title": "LangChain4j : Bringing Generative AI and Agentic AI into Java Applications",
+      "url": "https://pub.aimind.so/langchain4j-bringing-generative-ai-and-agentic-ai-into-java-applications-9b7b184bc95e",
+      "description": "If you are a Java developer exploring Generative AI and Agentic AI, you might have come across LangChain4j. Most Java developers are familiar with building REST APIs, microservices, integrating…",
+      "tags": [
+        "agentic-ai",
+        "llm",
+        "ai",
+        "langchain4j"
+      ],
+      "publishedAt": "2026-12-12T15:12:55.000Z"
+    },
+    {
+      "title": "Running Pod Doesn’t Mean a Healthy Application",
+      "url": "https://levelup.gitconnected.com/running-pod-doesnt-mean-a-healthy-application-9f5344ca9725",
+      "description": "A service suddenly starts returning errors. The first check looks reassuring: No crash loops. CPU is normal. Memory is normal. But the application depends on a database and Kafka, and one of those…",
+      "tags": [
+        "architecture",
+        "kubernetes"
+      ],
+      "publishedAt": "2026-11-17T15:41:34.000Z"
+    },
+    {
+      "title": "Dynamic SQL Looks Innocent;Until the Traffic Goes Up",
+      "url": "https://medium.com/@itsaiswaryamurali/dynamic-sql-looks-innocent-until-the-traffic-goes-up-619845118bab",
+      "description": "Two pieces of code can produce the same SQL operation. At first glance, the difference looks like syntax. One builds a string. The other uses a placeholder. But underneath, the database can end up…",
+      "tags": [
+        "database",
+        "software-architecture",
+        "high-performance",
+        "distributed-systems"
+      ],
+      "publishedAt": "2026-09-26T11:31:22.000Z"
+    },
+    {
+      "title": "The COUNT(*) Mistake That Explains Cassandra",
+      "url": "https://medium.com/@itsaiswaryamurali/the-count-mistake-that-explains-cassandra-bb2fb67c05cf",
+      "description": "It is one of those queries that barely requires a second thought when working with an RDBMS. There is a table. There are rows. Count the rows. Simple. But when the same thinking is applied to…",
+      "tags": [
+        "cassandra",
+        "software-architecture",
+        "distributed-systems",
+        "distributed-database"
+      ],
+      "publishedAt": "2026-09-19T14:33:09.000Z"
+    },
+    {
+      "title": "The Kafka Partition Decision That Looks Right at First",
+      "url": "https://levelup.gitconnected.com/the-kafka-partition-decision-that-looks-right-at-first-3c1e1af4ad77",
+      "description": "When designing a Kafka-based application, one of the questions that usually comes up is. At first, the answer can seem obvious. Suppose we have a consumer application running in Kubernetes. We expect…",
+      "tags": [
+        "event-driven-architecture",
+        "kubernetes",
+        "kafka"
+      ],
+      "publishedAt": "2026-09-05T13:59:04.000Z"
+    },
+    {
+      "title": "How GraphQL Actually Works Under the Hood: Protocol, Data Format, Execution & HTTP Status Codes",
+      "url": "https://medium.com/@itsaiswaryamurali/how-graphql-actually-works-under-the-hood-protocol-data-format-execution-http-status-codes-5b508252870d",
+      "description": "GraphQL is often described as an alternative to REST, but that description hides what makes it interesting. To really understand GraphQL, it helps to look beyond the query syntax and understand what…",
+      "tags": [
+        "graphql",
+        "graphql-vs-rest",
+        "rest-api"
+      ],
+      "publishedAt": "2026-08-19T17:22:14.000Z"
+    },
+    {
+      "title": "Breaking Kafka’ s Single Threaded Consumer: Parallel Processing Within a Partition",
+      "url": "https://medium.com/@itsaiswaryamurali/breaking-kafka-s-single-threaded-consumer-parallel-processing-within-a-partition-f4b75ff8864d",
+      "description": "Each message represented an API call to an external system. Every event was completely independent. One message failing had no impact on another. Yet our Kafka consumer was processing them one after…",
+      "tags": [
+        "kafka-consumer",
+        "parallel-processing",
+        "apache-kafka",
+        "kafka-consumer-lag",
+        "batch-processing"
+      ],
+      "publishedAt": "2026-07-26T05:36:43.000Z"
+    },
+    {
+      "title": "n8n vs CrewAI: Workflow Automation vs Multi-Agent Intelligence",
+      "url": "https://pub.aimind.so/n8n-vs-crewai-workflow-automation-vs-multi-agent-intelligence-ab7e70789904",
+      "description": "Developers have been flooded with tools that claim to help build “AI Agents” Two names appear repeatedly “n8n , CrewAI”. At first glance, they seem similar. Both can connect to LLMs, execute tasks…",
+      "tags": [
+        "ai",
+        "n8n-workflow",
+        "ai-agent",
+        "n8n",
+        "crew-ai"
+      ],
+      "publishedAt": "2026-06-25T05:47:26.000Z"
+    },
+    {
+      "title": "Building a Python Playground with React, Monaco Editor, Pyodide",
+      "url": "https://medium.com/@itsaiswaryamurali/building-a-python-playground-with-react-monaco-editor-pyodide-a4d27ff13de2",
+      "description": "A High-level architecture behind a browser-based Python playground and the libraries that make it possible. The Goal To build a lightweight Python playground with the following capabilities…",
+      "tags": [
+        "python",
+        "pyodide",
+        "react",
+        "code-editor",
+        "monaco-editor"
+      ],
+      "publishedAt": "2026-06-23T15:31:00.000Z"
+    }
+  ],
+  "videos": [
+    {
+      "id": "49Pywr1S4EQ",
+      "title": "One tap, several steps",
+      "url": "https://www.youtube.com/shorts/49Pywr1S4EQ",
+      "description": "One tap, several steps: DNS, server, cache, database, redirect. Would you use 301 or 302 for a URL shortener, and why?",
+      "publishedAt": "2026-12-29T05:01:32.000Z"
+    },
+    {
+      "id": "ddqmw2Weyhg",
+      "title": "BlockWorld",
+      "url": "https://www.youtube.com/shorts/ddqmw2Weyhg",
+      "description": "",
+      "publishedAt": "2026-12-28T07:28:13.000Z"
+    }
+  ]
+}

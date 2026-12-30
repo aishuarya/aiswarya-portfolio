@@ -1,0 +1,38 @@
+# Builds the site and publishes it to Firebase Hosting: on every push to main,
+# and every 3 hours so new videos, articles and projects appear by themselves.
+name: Publish the site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+        env:
+          START_FROM_LIVE_SITE: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          # Change this name to the one `firebase init hosting:github` prints.
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live

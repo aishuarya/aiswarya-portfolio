@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./node_modules/.tmp",
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "types": ["node"]
+  },
+  "include": ["src/lib/post.ts", "vite.config.ts", "scripts/posts-plugin.ts"]
+}

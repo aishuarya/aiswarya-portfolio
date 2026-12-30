@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+target/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.firebase/
+*-debug.log
+.DS_Store
+.idea/
+.vscode/

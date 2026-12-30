@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tools shown on the site",
+  "type": "object",
+  "required": ["tools"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 160, "description": "One sentence on what it does." },
+          "link": {
+            "type": "string",
+            "pattern": "^(https://|/tools/)",
+            "description": "Where the tool is. Leave it out while the tool is planned: planned tools stay off the live site."
+          },
+          "button": { "type": "string", "maxLength": 24, "description": "Text on the button. Default: Open the tool." },
+          "tags": { "type": "array", "maxItems": 5, "items": { "type": "string" } },
+          "features": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": ["name", "about"],
+              "additionalProperties": false,
+              "properties": { "name": { "type": "string" }, "about": { "type": "string" } }
+            }
+          },
+          "pictures": {
+            "type": "array",
+            "description": "Put the files in public/tool-images/. More than one becomes swipeable.",
+            "items": {
+              "type": "object",
+              "required": ["src", "alt"],
+              "additionalProperties": false,
+              "properties": { "src": { "type": "string" }, "alt": { "type": "string", "minLength": 1 } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "./tools.schema.json",
+  "tools": [
+    {
+      "name": "Claude Dev Skills",
+      "summary": "Skills that help Claude with Java, Spring Boot, React and Docker projects.",
+      "link": "https://github.com/aishuarya/claude-dev-skills",
+      "button": "Get it on GitHub",
+      "tags": ["Claude", "Java", "Docker"],
+      "features": [
+        { "name": "spring-boot-endpoint", "about": "Adding a REST endpoint with validation, errors and tests" },
+        { "name": "java-code-review", "about": "Reviewing Java changes for real defects" },
+        { "name": "stack-trace-debugging", "about": "Finding the root cause of an error" },
+        { "name": "docker-compose-selfhost", "about": "Packaging an app so others can run it" }
+      ]
+    },
+    {
+      "name": "Text compare",
+      "summary": "Paste two texts and see exactly what changed.",
+      "tags": ["Text"],
+      "features": [
+        { "name": "Side by side", "about": "Both versions next to each other" },
+        { "name": "Word level", "about": "Highlights the words that differ, not only the lines" }
+      ]
+    },
+    {
+      "name": "Currency converter",
+      "summary": "Convert an amount from one currency to another.",
+      "tags": ["Money"],
+      "features": [
+        { "name": "Any pair", "about": "Pick the two currencies and type an amount" }
+      ]
+    }
+  ]
+}

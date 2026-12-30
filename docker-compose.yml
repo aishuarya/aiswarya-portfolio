@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      GITHUB_USERNAME: ${GITHUB_USERNAME:-aishuarya}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      MEDIUM_USERNAME: ${MEDIUM_USERNAME:-itsaiswaryamurali}
+      YOUTUBE_CHANNEL_ID: ${YOUTUBE_CHANNEL_ID:-UCfVakSUyRlobgeR1nKue21g}
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8080/api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

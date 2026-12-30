@@ -1,0 +1,33 @@
+{
+  "name": "portfolio-frontend",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "sync": "node scripts/sync-content.mjs",
+    "build": "npm run sync && npm run build:site",
+    "build:site": "node scripts/check-content.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "build:preview": "VITE_SHOW_DRAFTS=1 npm run build:site"
+  },
+  "dependencies": {
+    "@fontsource-variable/doto": "^6.0.0",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.21.0",
+    "fast-xml-parser": "^5.12.2",
+    "marked": "^18.4.5",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7"
+  }
+}
