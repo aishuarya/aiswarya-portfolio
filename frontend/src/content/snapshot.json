@@ -3,6 +3,10 @@
     {
       "id": "docker:aiswarya1111/receipt-extractor",
       "version": "0.1.0"
+    },
+    {
+      "id": "maven:io.github.aishuarya:receipt-extractor-spring-boot-starter",
+      "version": "0.1.0"
     }
   ],
   "projects": [

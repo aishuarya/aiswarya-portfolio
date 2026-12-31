@@ -98,9 +98,24 @@ Only `name` and `summary` are required. A tool with no `link` counts as planned 
 
 For a tool that runs on this site, also create its component in `frontend/src/pages/` and add it to `pages` in `frontend/src/pages/index.tsx` with the same path as `link`. A tool hosted elsewhere needs only the JSON entry.
 
-## Production
+## Add a production project
 
-Each entry in `frontend/content/production.json` is one thing you have published, with its Docker Hub image, its Maven Central library, or both. The newest version is looked up at every build, so a release shows up by itself. Until a library is on Maven Central, the live site leaves that part out. `production.schema.json` describes every field.
+Add one entry to `artifacts` in `frontend/content/production.json`. Each entry gets its own container, and two or more become swipeable by themselves.
+
+```json
+{
+  "name": "My project",
+  "summary": "What it does, in one to three sentences.",
+  "link": "https://my-project.example.com",
+  "code": "https://github.com/me/my-project",
+  "features": [{ "name": "Fast", "about": "Why that matters" }],
+  "docker": { "image": "me/my-project", "run": "docker run --rm -p 8080:8080" },
+  "maven": { "group": "io.github.me", "artifact": "my-project" },
+  "pictures": [{ "src": "/project-images/my-project.webp", "alt": "What the picture shows" }]
+}
+```
+
+Only `name` and `summary` are required, but the live site shows a project once it has a `link`, or is on Docker Hub or Maven Central. Versions are looked up at every build, so a new release shows up by itself. `production.schema.json` describes every field, and the build stops with a clear message if an entry is wrong.
 
 ## Add pictures
 
