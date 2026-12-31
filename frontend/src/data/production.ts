@@ -7,6 +7,8 @@ import { SHOW_DRAFTS } from './site'
 type Artifact = {
   name: string
   summary: string
+  link?: string
+  button?: string
   code?: string
   tags?: string[]
   features?: { name: string; about: string }[]
@@ -42,4 +44,4 @@ function packages({ docker, maven }: Artifact): Package[] {
 
 export const products = (file.artifacts as Artifact[])
   .map((artifact) => ({ ...artifact, packages: packages(artifact) }))
-  .filter((product) => product.packages.length)
+  .filter((product) => product.link || product.packages.length)

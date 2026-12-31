@@ -30,6 +30,7 @@ const productList = () => products.map((p) => [
   [
     ...(p.features ?? []).map((f) => `- ${f.name}: ${f.about}`),
     ...p.packages.map((k) => `- ${k.registry}: ${k.link ? `[${k.name}](${k.link}), version ${k.version}` : `${k.name} (not published yet)`}`),
+    ...(p.link ? [`- Open it: ${link(p.link)}`] : []),
     ...(p.code ? [`- Source code: ${p.code}`] : []),
   ].join('\n'),
   ...p.packages.map((k) => `${k.registry}:\n\n\`\`\`\n${k.snippet}\n\`\`\``),
