@@ -2,11 +2,11 @@ import { profile } from './profile'
 
 /** The channel shown large, with its latest videos. */
 export const show = {
-  name: 'Agent Bob',
+  name: 'Pug Explained',
   about: 'My channel for learning to use AI and about System Design',
   links: [
-    { name: 'YouTube', url: 'https://www.youtube.com/@ImAgentBob' },
-    { name: 'Instagram', url: 'https://www.instagram.com/imagentbob/' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@PugExplained' },
+    { name: 'Instagram', url: 'https://www.instagram.com/pugexplained/' },
   ],
 }
 
