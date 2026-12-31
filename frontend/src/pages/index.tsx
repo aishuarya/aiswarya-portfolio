@@ -25,7 +25,7 @@ export const pages: Page[] = [
   {
     path: '/',
     title: `${profile.name} | Backend engineer, Kubernetes and performance testing`,
-    description: `${profile.name} is a backend engineer and module lead in ${profile.location}, working with Java, Kubernetes, performance testing, FMEA and Jenkins pipelines, and building AI agents in personal time.`,
+    description: `${profile.name} is a backend engineer in ${profile.location}, working with Java, Kubernetes, performance testing, FMEA and Jenkins pipelines, and building AI agents in personal time.`,
     Component: Home,
     markdown: homeMarkdown,
   },

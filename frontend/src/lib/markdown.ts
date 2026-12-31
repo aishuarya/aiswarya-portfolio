@@ -37,7 +37,7 @@ export function homeMarkdown(): string {
     `${profile.tagline} ${profile.summary}`,
     `## ${delivery.title}`,
     delivery.stages.map((s, i) => `${i + 1}. ${s.name}: ${s.text} (${s.tools})`).join('\n'),
-    '## AI, in my personal time',
+    '## AI projects',
     `### [${featured.title}](${profile.github}/${featured.repo})\n\n- The problem: ${featured.problem}\n- What I built: ${featured.built}\n- Where it runs: ${featured.platform}`,
     ...(more.length ? [more.map((p) => `- [${p.name}](${p.html_url}): ${p.description || repoNotes[p.name] || p.language || 'project'}`).join('\n')] : []),
     '## Experience',

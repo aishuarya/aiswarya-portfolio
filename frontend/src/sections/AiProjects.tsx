@@ -41,7 +41,7 @@ export function AiProjects() {
       </ul>}
       {notes.length > 0 && (
         <div className="ai-notes">
-          <h3>What I’m learning about agents</h3>
+          <h3>Articles  about agents</h3>
           <EntryList entries={notes} />
         </div>
       )}

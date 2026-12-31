@@ -14,7 +14,7 @@ export const experience: Job[] = [
   {
     id: 'mphasis',
     company: 'Mphasis',
-    role: 'Module Lead',
+    role: 'Senior Software Engineer',
     period: 'Present',
     start: 2025,
     end: null,

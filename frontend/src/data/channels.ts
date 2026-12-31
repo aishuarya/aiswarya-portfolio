@@ -3,7 +3,7 @@ import { profile } from './profile'
 /** The channel shown large, with its latest videos. */
 export const show = {
   name: 'Agent Bob',
-  about: 'My channel for learning to use AI in an intelligent way, with short videos on system design along the way.',
+  about: 'My channel for learning to use AI and about System Design',
   links: [
     { name: 'YouTube', url: 'https://www.youtube.com/@ImAgentBob' },
     { name: 'Instagram', url: 'https://www.instagram.com/imagentbob/' },
