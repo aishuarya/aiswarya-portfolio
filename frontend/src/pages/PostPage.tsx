@@ -1,22 +1,10 @@
-import type { MouseEvent } from 'react'
+import { copyCode } from '../components/copyCode'
 import { Gallery } from '../components/Gallery'
 import { Layout } from '../components/Layout'
 import { PostCard } from '../components/PostCard'
 import { profile } from '../data/profile'
 import { formatDate } from '../lib/format'
 import { posts, type Post } from '../lib/posts'
-
-async function copyCode(event: MouseEvent) {
-  const button = (event.target as Element).closest<HTMLButtonElement>('.code > button')
-  if (!button) return
-  try {
-    await navigator.clipboard.writeText(button.nextElementSibling!.textContent!.trimEnd())
-    button.textContent = 'Copied'
-  } catch {
-    button.textContent = 'Select the text to copy'
-  }
-  setTimeout(() => { button.textContent = 'Copy' }, 2000)
-}
 
 export function PostPage({ post }: { post: Post }) {
   const others = posts.filter((other) => other !== post)

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, 
 import { allChannels } from '../data/channels'
 import { experience } from '../data/experience'
 import { profile } from '../data/profile'
+import { products } from '../data/production'
 import { featured } from '../data/projects'
 import { puzzle } from '../data/puzzle'
 import { skillGroups } from '../data/skills'
@@ -24,6 +25,7 @@ const commands: Record<string, Command> = {
   projects: {
     about: 'What I have built',
     run: () => list([
+      ...products.map((p): [ReactNode, ReactNode] => [<a href="#production">{p.name}</a>, p.summary]),
       [<a href="#ai">{featured.title}</a>, featured.problem],
       ...content.projects.filter((p) => p.name !== featured.repo).map((p): [ReactNode, ReactNode] => [<a href={p.html_url}>{p.name}</a>, p.language]),
     ]),

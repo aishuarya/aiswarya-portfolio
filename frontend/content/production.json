@@ -1,0 +1,23 @@
+{
+  "$schema": "./production.schema.json",
+  "artifacts": [
+    {
+      "name": "Receipt Extractor",
+      "summary": "Send a photo or PDF of an Indian receipt or GST invoice and get structured data back. It runs on your own machine, works without AI, and says when a bill needs a second look.",
+      "code": "https://github.com/aishuarya/receipt-extractor",
+      "tags": ["Java 17", "Spring Boot", "Docker", "OCR"],
+      "features": [
+        { "name": "Checks its own work", "about": "Adds up items, GST and totals, and validates the GSTIN checksum." },
+        { "name": "Repairs OCR mistakes", "about": "Only when the arithmetic proves them, and it marks the value as repaired." },
+        { "name": "Confidence for every field", "about": "Unsure fields are listed, so a person knows exactly what to check." }
+      ],
+      "docker": { "image": "aiswarya1111/receipt-extractor", "run": "docker run --rm -p 8080:8080" },
+      "maven": { "group": "io.github.aishuarya", "artifact": "receipt-extractor-spring-boot-starter" },
+      "pictures": [
+        { "src": "/project-images/receipt-restaurant.webp", "alt": "A tilted sample restaurant bill beside the data read from it: Spice Garden Restaurant, 14 November 2026, three items, GST of 32 rupees and a total of 672 rupees. All four checks passed." },
+        { "src": "/project-images/receipt-supermarket.webp", "alt": "A sample supermarket bill beside the data read from it: Fresh Mart Supermarket, 2 October 2026, three items, GST of 79.41 rupees and a total of 748 rupees. All four checks passed." },
+        { "src": "/project-images/receipt-invoice.webp", "alt": "A sample GST invoice beside the data read from it: Sharma Electronics, 5 December 2026, three items, GST of 3,635.46 rupees and a total of 23,832 rupees. All checks passed, and the amount in words matches the total." }
+      ]
+    }
+  ]
+}

@@ -9,8 +9,11 @@ export type Article = { title: string; url: string; description: string; tags: s
 
 export type Video = { id: string; title: string; url: string; description: string; publishedAt: string | null }
 
+/** Newest version on Docker Hub or Maven Central. The id is docker:user/image or maven:group:artifact. */
+export type Release = { id: string; version: string }
+
 /** Saved at build time by scripts/sync-content.mjs, so it is in the HTML without JavaScript. */
-export const content: { projects: Project[]; articles: Article[]; videos: Video[] } = snapshot
+export const content: { projects: Project[]; articles: Article[]; videos: Video[]; releases: Release[] } = snapshot
 
 // Leave VITE_API_BASE_URL unset to publish the frontend on its own, without the backend.
 const API = import.meta.env.VITE_API_BASE_URL

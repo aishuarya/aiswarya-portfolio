@@ -2,6 +2,7 @@ import { allChannels, hiddenVideos, show } from '../data/channels'
 import { delivery } from '../data/delivery'
 import { experience } from '../data/experience'
 import { profile } from '../data/profile'
+import { products } from '../data/production'
 import { featured, repoNotes } from '../data/projects'
 import { SITE_URL } from '../data/site'
 import { skillGroups } from '../data/skills'
@@ -24,6 +25,16 @@ const toolList = () => tools.map((tool) => [
   ...(tool.features ?? []).map((item) => `  - ${item.name}: ${item.about}`),
 ].join('\n')).join('\n')
 
+const productList = () => products.map((p) => [
+  `### ${p.name}\n\n${p.summary}`,
+  [
+    ...(p.features ?? []).map((f) => `- ${f.name}: ${f.about}`),
+    ...p.packages.map((k) => `- ${k.registry}: ${k.link ? `[${k.name}](${k.link}), version ${k.version}` : `${k.name} (not published yet)`}`),
+    ...(p.code ? [`- Source code: ${p.code}`] : []),
+  ].join('\n'),
+  ...p.packages.map((k) => `${k.registry}:\n\n\`\`\`\n${k.snippet}\n\`\`\``),
+].join('\n\n')).join('\n\n')
+
 export const postsMarkdown = () => document([`# Posts and docs by ${profile.name}`, postList()])
 export const articlesMarkdown = () => document([`# Articles by ${profile.name}`, articleList()])
 export const toolsMarkdown = () => document([`# Tools by ${profile.name}`, toolList()])
@@ -37,6 +48,7 @@ export function homeMarkdown(): string {
     `${profile.tagline} ${profile.summary}`,
     `## ${delivery.title}`,
     delivery.stages.map((s, i) => `${i + 1}. ${s.name}: ${s.text} (${s.tools})`).join('\n'),
+    ...(products.length ? ['## Production', productList()] : []),
     '## AI projects',
     `### [${featured.title}](${profile.github}/${featured.repo})\n\n- The problem: ${featured.problem}\n- What I built: ${featured.built}\n- Where it runs: ${featured.platform}`,
     ...(more.length ? [more.map((p) => `- [${p.name}](${p.html_url}): ${p.description || repoNotes[p.name] || p.language || 'project'}`).join('\n')] : []),

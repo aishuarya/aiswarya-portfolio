@@ -1,4 +1,4 @@
-// Saves your GitHub projects, Medium articles and YouTube videos into src/content/snapshot.json,
+// Saves your GitHub projects, Medium articles, YouTube videos and published versions into src/content/snapshot.json,
 // so they are part of the built HTML. If a service is unreachable, the last saved copy is kept:
 // the one on the live site when START_FROM_LIVE_SITE is set, otherwise the one in this file.
 import { readFile, writeFile } from 'node:fs/promises'
@@ -57,6 +57,30 @@ export function pickProjects(repos, username) {
 const keepOlder = (latest, saved, key) =>
   latest.length ? [...latest, ...saved.filter((old) => !latest.some((item) => item[key] === old[key]))] : latest
 
+/** Highest x.y.z among Docker tags. */
+export const newestTag = (tags) => tags.filter((t) => /^v?\d+\.\d+\.\d+$/.test(t)).sort((a, b) => b.replace('v', '').localeCompare(a.replace('v', ''), 'en', { numeric: true }))[0]
+
+/** Newest published versions of everything in content/production.json. What cannot be reached keeps its saved version. */
+async function readReleases(saved) {
+  const { artifacts } = JSON.parse(await readFile(new URL('../content/production.json', import.meta.url), 'utf8'))
+  const lookups = artifacts.flatMap(({ docker, maven }) => [
+    docker && [`docker:${docker.image}`, async () => {
+      const { results } = await (await get(`https://hub.docker.com/v2/repositories/${docker.image}/tags?page_size=100`)).json()
+      return newestTag(results.map((tag) => tag.name))
+    }],
+    maven && [`maven:${maven.group}:${maven.artifact}`, async () => {
+      const xml = await (await get(`https://repo1.maven.org/maven2/${maven.group.replaceAll('.', '/')}/${maven.artifact}/maven-metadata.xml`)).text()
+      return xml.match(/<release>(.+?)<\/release>/)?.[1]
+    }],
+  ].filter(Boolean))
+  return (await Promise.all(lookups.map(async ([id, load]) => {
+    let version
+    try { version = await load() } catch (error) { console.warn(`${id}: ${error.message}`) }
+    version ??= saved.find((release) => release.id === id)?.version
+    return version && { id, version }
+  }))).filter(Boolean)
+}
+
 async function get(url) {
   const headers = { 'User-Agent': 'portfolio-build' }
   // GitHub limits builds that share an address unless they sign in. The publishing job passes its own token.
@@ -99,6 +123,7 @@ async function main() {
     pickProjects(await (await get(`https://api.github.com/users/${github}/starred?per_page=100`)).json(), github))
   await update('articles', async () =>
     keepOlder(parseFeed(await (await get(`https://medium.com/feed/${medium}`)).text()), saved.articles, 'url'))
+  await update('releases', () => readReleases(saved.releases))
   if (youtubeChannelId) await update('videos', async () =>
     keepOlder(parseVideos(await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${youtubeChannelId}`)).text()), saved.videos, 'id'))
   await writeFile(FILE, `${JSON.stringify(saved, null, 2)}\n`)

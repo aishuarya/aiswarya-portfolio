@@ -183,6 +183,15 @@ h1 { font-size: clamp(38px, 5.1vw, 68px); font-weight: 600; line-height: 1; lett
 .answers dd { font-size: 16px; line-height: 1.55; }
 .featured .answers { margin-block: 24px 28px; }
 
+/* Production: what is published, and how to get it */
+.product + .product { margin-top: 40px; }
+.product h3 + p { margin-top: 16px; }
+.packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; margin-top: 16px; }
+.packages li { display: grid; grid-template-rows: auto 1fr auto; gap: 14px; min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.packages h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--ink); font: 600 20px/1.3 var(--display); }
+.packages pre { height: 100%; margin: 0; padding: 48px 18px 18px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: 400 14px/1.6 var(--mono); }
+.packages li > a { display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; color: var(--ink); font-size: 15px; font-weight: 500; }
+
 /* Experience */
 .job { display: grid; grid-template-columns: 4fr 8fr; gap: 20px clamp(24px, 5vw, 80px); padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
 .trace + .job { border-top: 0; padding-top: 0; }

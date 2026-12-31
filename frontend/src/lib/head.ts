@@ -1,5 +1,6 @@
 import { allChannels } from '../data/channels'
 import { experience } from '../data/experience'
+import { products } from '../data/production'
 import { profile } from '../data/profile'
 import { BUILD_DATE, SITE_URL } from '../data/site'
 import { skillGroups } from '../data/skills'
@@ -30,6 +31,10 @@ function structuredData() {
         knowsAbout: skillGroups.flatMap((group) => group.skills),
         sameAs: allChannels.map((channel) => channel.url),
       },
+      ...products.map((product) => ({
+        '@type': 'SoftwareSourceCode', name: product.name, description: product.summary, codeRepository: product.code,
+        keywords: product.tags, author: { '@id': person }, sameAs: product.packages.flatMap((p) => p.link ?? []),
+      })),
       ...content.videos.map((video) => ({
         '@type': 'VideoObject', name: video.title, description: video.description || video.title, url: video.url,
         uploadDate: video.publishedAt, thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`, creator: { '@id': person },

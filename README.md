@@ -26,7 +26,7 @@ The backend can be run independently with `mvn spring-boot:run` from `backend/`.
 
 ## Edit the content
 
-Tools are in `frontend/content/tools.json` and posts in `frontend/content/posts/`. The rest is in `frontend/src/data/`:
+Published artifacts are in `frontend/content/production.json`, tools in `frontend/content/tools.json` and posts in `frontend/content/posts/`. The rest is in `frontend/src/data/`:
 
 | File | What it holds |
 | --- | --- |
@@ -98,11 +98,15 @@ Only `name` and `summary` are required. A tool with no `link` counts as planned 
 
 For a tool that runs on this site, also create its component in `frontend/src/pages/` and add it to `pages` in `frontend/src/pages/index.tsx` with the same path as `link`. A tool hosted elsewhere needs only the JSON entry.
 
+## Production
+
+Each entry in `frontend/content/production.json` is one thing you have published, with its Docker Hub image, its Maven Central library, or both. The newest version is looked up at every build, so a release shows up by itself. Until a library is on Maven Central, the live site leaves that part out. `production.schema.json` describes every field.
+
 ## Add pictures
 
 Put the files in `frontend/public/`. Two or more become swipeable by themselves:
 
-- **Tool:** list them in `pictures`.
+- **Tool or published artifact:** list them in `pictures`.
 - **Main project:** list them in `pictures` in `projects.ts`.
 - **Post:** put them on lines next to each other, `![What it shows](/post-images/one.png)`.
 

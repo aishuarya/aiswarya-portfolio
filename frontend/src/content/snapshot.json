@@ -1,4 +1,10 @@
 {
+  "releases": [
+    {
+      "id": "docker:aiswarya1111/receipt-extractor",
+      "version": "0.1.0"
+    }
+  ],
   "projects": [
     {
       "id": 1505321071,

@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Published artifacts shown in the Production section",
+  "type": "object",
+  "required": ["artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1, "description": "One to three sentences." },
+          "code": { "type": "string", "pattern": "^https://", "description": "Address of the source code." },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["name", "about"], "additionalProperties": false,
+              "properties": { "name": { "type": "string" }, "about": { "type": "string" } }
+            }
+          },
+          "docker": {
+            "type": "object", "required": ["image"], "additionalProperties": false,
+            "description": "The version is looked up on Docker Hub at every build.",
+            "properties": {
+              "image": { "type": "string", "pattern": "^[a-z0-9_-]+/[a-z0-9._-]+$", "description": "user/image, without a version." },
+              "run": { "type": "string", "description": "The command in front of the image name. Leave out for docker pull." }
+            }
+          },
+          "maven": {
+            "type": "object", "required": ["group", "artifact"], "additionalProperties": false,
+            "description": "The version is looked up on Maven Central at every build. Until it is there, the live site leaves this out.",
+            "properties": { "group": { "type": "string" }, "artifact": { "type": "string" } }
+          },
+          "pictures": {
+            "type": "array", "description": "Two or more become swipeable.",
+            "items": {
+              "type": "object", "required": ["src", "alt"], "additionalProperties": false,
+              "properties": {
+                "src": { "type": "string", "pattern": "^(/|https://)" },
+                "alt": { "type": "string", "minLength": 1, "description": "What the picture shows, for people and AI tools that can't see it." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

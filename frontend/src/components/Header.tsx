@@ -1,9 +1,11 @@
 import { useRef } from 'react'
 import { profile } from '../data/profile'
+import { products } from '../data/production'
 import { posts } from '../lib/posts'
 
 const links = [
   { href: '/#work', label: 'Work' },
+  ...(products.length ? [{ href: '/#production', label: 'Production' }] : []),
   { href: '/#ai', label: 'AI projects' },
   { href: '/#experience', label: 'Experience' },
   ...(posts.length ? [{ href: '/posts', label: 'Posts' }] : []),
